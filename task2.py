@@ -1,4 +1,8 @@
 from abc import ABC, abstractmethod
+import logging
+
+
+logging.basicConfig(level=logging.INFO)
 
 
 class Book:
@@ -53,10 +57,10 @@ class LibraryManager:
     def show_books(self) -> None:
         books = self.library.get_books()
         if not books:
-            print("Library is empty.")
+            logging.info("Library is empty.")
         else:
             for book in books:
-                print(book)
+                logging.info(book)
 
 
 def main():
@@ -80,7 +84,7 @@ def main():
             case "exit":
                 break
             case _:
-                print("Invalid command. Please try again.")
+                logging.info("Invalid command. Please try again.")
 
 
 if __name__ == "__main__":

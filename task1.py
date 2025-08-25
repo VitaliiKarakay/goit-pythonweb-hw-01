@@ -2,6 +2,9 @@ from abc import ABC, abstractmethod
 import logging
 
 
+logging.basicConfig(level=logging.INFO)
+
+
 class Vehicle(ABC):
     def __init__(self, make: str, model: str, spec: str = "") -> None:
         self.make: str = make
